@@ -1,53 +1,98 @@
 document.addEventListener("DOMContentLoaded", () => {
-  
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   // ====== FUNCIONALIDAD: MODO OSCURO CON PERSISTENCIA ======
+  // aria-pressed le dice a los lectores de pantalla si el modo oscuro está activo.
   const darkModeToggle = document.getElementById("dark-mode-toggle");
-  
-  if (localStorage.getItem("modo-oscuro") === "true") {
-    document.body.classList.add("dark-mode");
-  }
+
+  const applyDarkMode = (on) => {
+    document.body.classList.toggle("dark-mode", on);
+    if (darkModeToggle) darkModeToggle.setAttribute("aria-pressed", String(on));
+  };
+
+  applyDarkMode(localStorage.getItem("modo-oscuro") === "true");
 
   if (darkModeToggle) {
     darkModeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      
-      if (document.body.classList.contains("dark-mode")) {
-        localStorage.setItem("modo-oscuro", "true");
-      } else {
-        localStorage.setItem("modo-oscuro", "false");
-      }
+      const on = !document.body.classList.contains("dark-mode");
+      applyDarkMode(on);
+      localStorage.setItem("modo-oscuro", String(on));
     });
   }
 
 
   // ====== FUNCIONALIDAD: INTERACTIVIDAD DEL DASHBOARD ======
-  // La rueda vertical pasa los juegos de una tarjeta en una tarjeta. Al llegar al
-  // primer o último juego la rueda vuelve a desplazar la página (antes la atrapaba),
-  // y los gestos horizontales del trackpad quedan en manos del navegador.
   const dashboard = document.querySelector(".dashboard-slider");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (dashboard) {
-    let pending = 0;
+    const cards = dashboard.querySelectorAll(".card");
+    const count = document.querySelector(".slider-count");
+    const prevButtons = document.querySelectorAll('[data-slide="-1"]');
+    const nextButtons = document.querySelectorAll('[data-slide="1"]');
+
+    const cardStep = () => {
+      const gap = parseFloat(getComputedStyle(dashboard).columnGap) || 0;
+      return cards.length ? cards[0].offsetWidth + gap : dashboard.clientWidth;
+    };
+    const maxScroll = () => dashboard.scrollWidth - dashboard.clientWidth;
+    const visibleCards = () => Math.max(1, Math.floor((dashboard.clientWidth + 1) / cardStep()));
+
     let target = null;
     let idleTimer = 0;
 
-    const cardStep = () => {
-      const card = dashboard.querySelector(".card");
-      const gap = parseFloat(getComputedStyle(dashboard).columnGap) || 0;
-      return card ? card.offsetWidth + gap : dashboard.clientWidth;
+    // Mueve el carrusel a una posición; recuerda el destino mientras dura el desplazamiento
+    // para que varios pasos seguidos se sumen en vez de partir de una posición a medias.
+    const slideTo = (left) => {
+      target = Math.min(maxScroll(), Math.max(0, left));
+      dashboard.scrollTo({ left: target, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { target = null; }, 450);
     };
+
+    // Contador "1–4 de 12" y botones desactivados en los extremos.
+    const updateControls = () => {
+      const step = cardStep();
+      const first = Math.min(cards.length - 1, Math.round(dashboard.scrollLeft / step));
+      const last = Math.min(cards.length, first + visibleCards());
+      const range = last - first > 1 ? `${first + 1}–${last}` : `${first + 1}`;
+      if (count) count.textContent = `${range} de ${cards.length}`;
+      const atStart = dashboard.scrollLeft < step / 2;
+      const atEnd = dashboard.scrollLeft > maxScroll() - step / 2;
+      prevButtons.forEach((button) => { button.disabled = atStart; });
+      nextButtons.forEach((button) => { button.disabled = atEnd; });
+    };
+
+    // Las flechas de la pantalla y la cruceta avanzan una página de juegos.
+    document.querySelectorAll("[data-slide]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number(button.dataset.slide);
+        const page = Math.max(1, visibleCards() - 1) * cardStep();
+        slideTo((target ?? dashboard.scrollLeft) + direction * page);
+      });
+    });
+
+    let frame = 0;
+    dashboard.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateControls);
+    }, { passive: true });
+    window.addEventListener("resize", updateControls);
+    updateControls();
+
+    // La rueda vertical pasa los juegos de una tarjeta en una tarjeta. Al llegar al
+    // primer o último juego la rueda vuelve a desplazar la página, y los gestos
+    // horizontales del trackpad quedan en manos del navegador.
+    let pending = 0;
 
     dashboard.addEventListener("wheel", (e) => {
       if (window.innerWidth <= 768) return;
       if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
 
-      const max = dashboard.scrollWidth - dashboard.clientWidth;
       const from = target ?? dashboard.scrollLeft;
       const direction = Math.sign(e.deltaY);
       const step = cardStep();
       // Si queda menos de media tarjeta por recorrer, ya se está en el borde.
-      if ((direction < 0 && from < step / 2) || (direction > 0 && from > max - step / 2)) return;
+      if ((direction < 0 && from < step / 2) || (direction > 0 && from > maxScroll() - step / 2)) return;
 
       e.preventDefault();
       // Firefox mide la rueda en líneas; se pasa a píxeles para que el umbral valga igual.
@@ -58,10 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (Math.abs(pending) < 40) return;
       pending = 0;
 
-      target = Math.min(max, Math.max(0, from + direction * step));
-      dashboard.scrollTo({ left: target, behavior: reducedMotion.matches ? "auto" : "smooth" });
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => { target = null; }, 400);
+      slideTo(from + direction * step);
     }, { passive: false });
   }
 
@@ -79,6 +121,25 @@ document.addEventListener("DOMContentLoaded", () => {
   setPeek();
   if (document.fonts) document.fonts.ready.then(setPeek);
   window.addEventListener("resize", setPeek);
+
+
+  // ====== FUNCIONALIDAD: ANIMACIONES SCROLL REVEAL ======
+  // Cada bloque aparece una sola vez: después de mostrarse se deja de observar,
+  // así no se vuelve a esconder al salir de la pantalla.
+  const elementsToAnimate = document.querySelectorAll(".scroll-reveal");
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        scrollObserver.unobserve(entry.target);
+      }
+    });
+  }, { root: null, threshold: 0.1 });
+
+  elementsToAnimate.forEach((element) => {
+    scrollObserver.observe(element);
+  });
 
 
   // ====== FORMULARIO DE CONTACTO (Formspree) ======
@@ -123,28 +184,5 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
-
-  // ====== FUNCIONALIDAD: ANIMACIONES SCROLL REVEAL ======
-  const elementsToAnimate = document.querySelectorAll(".scroll-reveal");
-
-  const observerOptions = {
-    root: null, 
-    threshold: 0.10 
-  };
-
-  const scrollObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("active"); 
-      } else {
-        entry.target.classList.remove("active"); 
-      }
-    });
-  }, observerOptions);
-
-  elementsToAnimate.forEach(element => {
-    scrollObserver.observe(element);
-  });
 
 });

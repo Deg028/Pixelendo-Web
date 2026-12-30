@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pixelendo</title>
+    <!-- Marca que hay JavaScript antes de pintar: sin él, nada queda oculto esperando una animación. -->
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="css/styles.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -15,39 +17,39 @@
        como destino porque el navegador no se desplaza hacia él. -->
   <body id="inicio">
     <header>
-      <img src="img/logo.png" alt="Logo" class="logo" />
+      <img src="img/logo.webp" alt="Pixelendo" class="logo" width="240" height="126" />
 
       <nav class="navbar">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#Galeria">Juegos clasicos</a></li>
-          <li><a href="#Pilares">Desarrolladores</a></li>
-          <li><a href="#Compras">Compras</a></li>
-          <li><a href="#Contactos">Contactos</a></li>
+          <li><a href="#Galeria">Juegos</a></li>
+          <li><a href="#Pilares">Creadores</a></li>
+          <li><a href="#Compras">Dónde comprar</a></li>
+          <li><a href="#Contactos">Contacto</a></li>
         </ul>
       </nav>
       <button
+        type="button"
         id="dark-mode-toggle"
         class="dark-mode-btn"
+        aria-label="Modo oscuro"
+        aria-pressed="false"
         title="Cambiar modo oscuro"
       >
-        <img src="https://static.wikia.nocookie.net/fantendo/images/d/d7/PowerMoonNewRender_Yellow.png/revision/latest/scale-to-width-down/1000?cb=20171125225915" alt="Luna" class="moon-icon" />
-        <img src="https://static.wikia.nocookie.net/fantendo/images/3/3c/LifeShroom.png/revision/latest/scale-to-width-down/1000?cb=20100501105052" alt="Champiñón" class="Champi-icon" />
+        <img src="img/moon-mario.webp" alt="" class="moon-icon" width="250" height="250" />
+        <img src="img/Champi.webp" alt="" class="Champi-icon" width="256" height="256" />
       </button>
     </header>
 
     <main>
-      <section class="sobre-nintendo scroll-reveal">
-        <div class="nintendo-imagen">
-          <a
-            href="https://www.nintendo.com/es-co/?gad_source=1&gclid=EAIaIQobChMI-uj4ss3ciwMVe6BaBR03ZgT6EAAYASAAEgJyQvD_BwE"
-          >
-            <img src="img/nintendo.png" alt="Nintendo Logo" />
-          </a>
+      <section class="sobre-nintendo hero">
+        <div class="hero-main">
+          <h1>Bienvenido a Pixelendo</h1>
+          <p class="hero-lead">Un recorrido por los juegos y las personas que hicieron grande a Nintendo.</p>
+          <a class="btn-retro" href="#Galeria">Ver juegos</a>
         </div>
 
-        <div class="nintendo-texto">
-          <h1>Bienvenido a Pixelendo</h1>
+        <div class="hero-about">
           <h2>Sobre Nintendo</h2>
           <p>
             Nintendo es una compañía emblemática en el mundo de los videojuegos,
@@ -59,92 +61,45 @@
 
       <section id="Galeria">
         <div class="console-container scroll-reveal">
-          <div class="joycon left-joycon">
+          <!-- Los Joy-Con son decorativos para lectores de pantalla; la cruceta mueve el
+               carrusel con el ratón, y los mismos controles accesibles están en la pantalla. -->
+          <div class="joycon left-joycon" aria-hidden="true">
             <div class="d-pad">
               <div class="d-btn up"></div>
-              <div class="d-btn left"></div>
-              <div class="d-btn right"></div>
+              <button type="button" class="d-btn left" data-slide="-1" tabindex="-1"></button>
+              <button type="button" class="d-btn right" data-slide="1" tabindex="-1"></button>
               <div class="d-btn down"></div>
             </div>
             <div class="console-small-btn screenshot"></div>
           </div>
 
           <div class="console-screen">
-            <h2>Juegos Iconicos</h2>
+            <h2 class="section-title">Juegos icónicos</h2>
+            <p class="section-intro">De 1994 a 2023, en el orden en que salieron por primera vez.</p>
             <div class="card-container dashboard-slider">
-              
-              <a href="https://zelda.nintendo.com/breath-of-the-wild/es/" class="card scroll-reveal">
-                <img src="https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg" alt="BOTW" />
+
+              <a href="https://es.wikipedia.org/wiki/Donkey_Kong_Country" class="card">
+                <img src="img/monkey.webp" alt="" width="420" height="630" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
-                  <h3>The Legend Of Zelda: BOTW</h3>
-                  <p class="card-description">Un mundo abierto impresionante lleno de aventuras y misterios.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 3/03/2017</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch, Wii U</p>
+                  <h3>Donkey Kong Country</h3>
+                  <p class="card-description">Clásico de plataformas donde recuperan sus plátanos robados.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 18/11/1994</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Super Nintendo</p>
                 </div>
               </a>
 
-              <a href="https://supermario.nintendo.com/es/" class="card scroll-reveal">
-                <img src="img/Mario.jpg" alt="Oddisey" />
+              <a href="https://es.wikipedia.org/wiki/The_Legend_of_Zelda:_Link%27s_Awakening" class="card">
+                <img src="img/marin.webp" alt="" width="420" height="630" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
-                  <h3>Super Mario Oddisey</h3>
-                  <p class="card-description">Mario explora mundos abiertos con la ayuda de su gorra mágica, Cappy.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 27/10/2017</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <h3>The Legend of Zelda: Link's Awakening DX</h3>
+                  <p class="card-description">Link explora la misteriosa isla Koholint para despertar al Pez Viento.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 12/12/1998</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Game Boy Color</p>
                 </div>
               </a>
 
-              <a href="https://donkeykong.fandom.com/es/wiki/Donkey_Kong_Country:_Tropical_Freeze" class="card scroll-reveal">
-                <img src="img/DK.jpg" alt="DK" />
-                <div class="card-info-panel">
-                  <h3>DK: Tropical Freeze</h3>
-                  <p class="card-description">Un increíble juego de plataformas con gráficos vibrantes y desafíos.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 4/05/2018</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch, Wii U</p>
-                </div>
-              </a>
-
-              <a href="https://kirby.fandom.com/wiki/Kirby_Star_Allies" class="card scroll-reveal">
-                <img src="img/pooyo.jpg" alt="Popstar" />
-                <div class="card-info-panel">
-                  <h3>Kirby Star Allies</h3>
-                  <p class="card-description">Kirby recluta aliados y usa poderes en esta colorida aventura.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 16/03/2018</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
-                </div>
-              </a>
-
-              <a href="https://www.wikidex.net/wiki/Leyendas_Pok%C3%A9mon:_Arceus" class="card scroll-reveal">
-                <img src="img/legend.jpg" alt="pokedex" />
-                <div class="card-info-panel">
-                  <h3>Pokemon Arceus</h3>
-                  <p class="card-description">Un nuevo enfoque para la saga con exploración y captura en mundo abierto.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 28/01/2022</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
-                </div>
-              </a>
-
-              <a href="https://www.smashbros.com/es_ES/" class="card scroll-reveal">
-                <img src="img/smash.jpg" alt="Smash" />
-                <div class="card-info-panel">
-                  <h3>Super Smash Bros Ultimate</h3>
-                  <p class="card-description">El crossover definitivo de peleas con todos los personajes icónicos.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 7/12/2018</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
-                </div>
-              </a>
-
-              <a href="https://mariokart8.nintendo.com/es/" class="card scroll-reveal">
-                <img src="img/MK8.jpg" alt="kart" />
-                <div class="card-info-panel">
-                  <h3>Mario Kart 8</h3>
-                  <p class="card-description">Un juego de carreras frenético multijugador competitivo.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 29/05/2014</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Wii U, Switch</p>
-                </div>
-              </a>
-
-              <a href="https://marioparty.fandom.com/es/wiki/Nintendo_64" class="card scroll-reveal">
-                <img src="img/MP.jpg" alt="party" />
+              <a href="https://es.wikipedia.org/wiki/Mario_Party_(videojuego)" class="card">
+                <img src="img/MP.webp" alt="" width="420" height="586" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Mario Party</h3>
                   <p class="card-description">El clásico juego de fiesta donde los jugadores compiten en tableros.</p>
@@ -153,50 +108,110 @@
                 </div>
               </a>
 
-              <a href="https://zelda.fandom.com/wiki/The_Legend_of_Zelda:_Link%27s_Awakening" class="card scroll-reveal">
-                <img src="img/marin.jpg" alt="awakening" />
+              <a href="https://es.wikipedia.org/wiki/Pok%C3%A9mon_Rub%C3%AD_y_Zafiro" class="card">
+                <img src="img/pkmruby.jpg" alt="" width="190" height="281" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
-                  <h3>Link's Awakening</h3>
-                  <p class="card-description">Link explora la misteriosa isla Koholint para despertar al Pez Viento.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 12/12/1998</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> GameBoy</p>
+                  <h3>Pokémon Rubí</h3>
+                  <p class="card-description">Una aventura Pokémon clásica en la exótica región de Hoenn.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 21/11/2002</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Game Boy Advance</p>
                 </div>
               </a>
 
-              <a href="https://zelda.nintendo.com/tears-of-the-kingdom/es/" class="card scroll-reveal">
-                <img src="img/totk.jpg" alt="TOTK" />
+              <a href="https://es.wikipedia.org/wiki/Donkey_Kong_Country:_Tropical_Freeze" class="card">
+                <img src="img/DK.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
-                  <h3>Zelda: TOTK</h3>
+                  <h3>Donkey Kong Country: Tropical Freeze</h3>
+                  <p class="card-description">Un increíble juego de plataformas con gráficos vibrantes y desafíos.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 13/02/2014</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Wii U, Switch</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/Mario_Kart_8" class="card">
+                <img src="img/MK8.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>Mario Kart 8</h3>
+                  <p class="card-description">Un juego de carreras frenético multijugador competitivo.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 29/05/2014</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Wii U (Deluxe en Switch)</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild" class="card">
+                <img src="img/zelda.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>The Legend of Zelda: Breath of the Wild</h3>
+                  <p class="card-description">Un mundo abierto impresionante lleno de aventuras y misterios.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 3/03/2017</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch, Wii U</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/Super_Mario_Odyssey" class="card">
+                <img src="img/Mario.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>Super Mario Odyssey</h3>
+                  <p class="card-description">Mario explora mundos abiertos con la ayuda de su gorra mágica, Cappy.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 27/10/2017</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/Kirby_Star_Allies" class="card">
+                <img src="img/pooyo.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>Kirby Star Allies</h3>
+                  <p class="card-description">Kirby recluta aliados y usa poderes en esta colorida aventura.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 16/03/2018</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/Super_Smash_Bros._Ultimate" class="card">
+                <img src="img/smash.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>Super Smash Bros. Ultimate</h3>
+                  <p class="card-description">El crossover definitivo de peleas con todos los personajes icónicos.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 7/12/2018</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/Leyendas_Pok%C3%A9mon:_Arceus" class="card">
+                <img src="img/legend.webp" alt="" width="288" height="384" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>Leyendas Pokémon: Arceus</h3>
+                  <p class="card-description">Un nuevo enfoque para la saga con exploración y captura en mundo abierto.</p>
+                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 28/01/2022</p>
+                  <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                </div>
+              </a>
+
+              <a href="https://es.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom" class="card">
+                <img src="img/totk.webp" alt="" width="268" height="372" loading="lazy" decoding="async" />
+                <div class="card-info-panel">
+                  <h3>The Legend of Zelda: Tears of the Kingdom</h3>
                   <p class="card-description">La secuela donde Link explora los cielos y descubre nuevos poderes.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 12/05/2023</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
                 </div>
               </a>
 
-              <a href="https://donkeykong.fandom.com/es/wiki/Donkey_Kong_Country" class="card scroll-reveal">
-                <img src="img/monkey.jpg" alt="Country" />
-                <div class="card-info-panel">
-                  <h3>Donkey Kong Country</h3>
-                  <p class="card-description">Clásico de plataformas donde recuperan sus plátanos robados.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 21/11/1994</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> SNES</p>
-                </div>
-              </a>
+            </div>
 
-              <a href="https://www.wikidex.net/wiki/Gu%C3%ADa_de_Pok%C3%A9mon_Rub%C3%AD,_%C3%83_Pok%C3%A9mon_Zafiro_y_Pok%C3%A9mon_Esmeralda" class="card scroll-reveal">
-                <img src="img/pkmruby.jpg" alt="Ruby" />
-                <div class="card-info-panel">
-                  <h3>Pokemon Ruby</h3>
-                  <p class="card-description">Una aventura Pokémon clásica en la exótica región de Hoenn.</p>
-                  <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 21/11/2002</p>
-                  <p class="card-meta"><strong class="meta-label">Consola:</strong> GBA</p>
-                </div>
-              </a>
-
+            <div class="slider-controls">
+              <button type="button" class="slider-btn" data-slide="-1" aria-label="Juegos anteriores">
+                <svg viewBox="0 0 8 8" aria-hidden="true"><polygon points="6,1 2,4 6,7" /></svg>
+              </button>
+              <p class="slider-count" aria-live="polite">12 juegos</p>
+              <button type="button" class="slider-btn" data-slide="1" aria-label="Juegos siguientes">
+                <svg viewBox="0 0 8 8" aria-hidden="true"><polygon points="2,1 6,4 2,7" /></svg>
+              </button>
             </div>
           </div>
 
-          <div class="joycon right-joycon">
+          <div class="joycon right-joycon" aria-hidden="true">
             <div class="action-buttons">
               <div class="a-btn">X</div>
               <div class="a-btn">Y</div>
@@ -206,86 +221,93 @@
             <div class="console-small-btn home"></div>
           </div>
         </div>
-
-        <hr />
-        <center>
-          <h3>Desarrolladores y Creadores Reconocidos:</h3>
-        </center>
       </section>
 
       <section id="Pilares">
-        <h2>Pilares Fundamentales</h2>
+        <h2 class="section-title">Creadores de Nintendo</h2>
+        <p class="section-intro">Tres personas detrás de los juegos que marcaron a la compañía.</p>
         <div class="card-container-grid">
-          <a href="https://nintendo.fandom.com/es/wiki/Shigeru_Miyamoto" class="card-pilar scroll-reveal">
-            <img src="img/M.jpg" alt="Shigeru Miyamoto" />
-            <h3>Shigeru Miyamoto</h3>
-            <p>Considerado el "padre de los videojuegos modernos", creador de Mario y Zelda.</p>
-            <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/11/1952</p>
+          <a href="https://es.wikipedia.org/wiki/Shigeru_Miyamoto" class="card-pilar scroll-reveal">
+            <img src="img/M.webp" alt="" width="640" height="853" loading="lazy" decoding="async" />
+            <div class="pilar-text">
+              <h3>Shigeru Miyamoto</h3>
+              <p>Considerado el "padre de los videojuegos modernos", creador de Mario y Zelda.</p>
+              <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/11/1952</p>
+            </div>
           </a>
-          
+
           <a href="https://es.wikipedia.org/wiki/Satoru_Iwata" class="card-pilar scroll-reveal">
-            <img src="img/iwata.jpg" alt="Satoru Iwata" />
-            <h3>Satoru Iwata</h3>
-            <p>Brillante programador y cuarto presidente emblemático de la compañía Nintendo.</p>
-            <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 6/12/1959</p>
-            <p class="pilar-meta"><strong class="meta-label">Fallecimiento:</strong> 11/07/2015</p>
+            <img src="img/iwata.webp" alt="" width="640" height="822" loading="lazy" decoding="async" />
+            <div class="pilar-text">
+              <h3>Satoru Iwata</h3>
+              <p>Brillante programador y cuarto presidente emblemático de la compañía Nintendo.</p>
+              <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 6/12/1959</p>
+              <p class="pilar-meta"><strong class="meta-label">Fallecimiento:</strong> 11/07/2015</p>
+            </div>
           </a>
-          
-          <a href="https://zelda.fandom.com/es/wiki/Eiji_Aonuma" class="card-pilar scroll-reveal">
-            <img src="img/Eiji.webp" alt="Eiji Aonuma" />
-            <h3>Eiji Aonuma</h3>
-            <p>Principal productor y encargado creativo contemporáneo de la saga de Zelda.</p>
-            <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/03/1963</p>
+
+          <a href="https://es.wikipedia.org/wiki/Eiji_Aonuma" class="card-pilar scroll-reveal">
+            <img src="img/Eiji.webp" alt="" width="640" height="853" loading="lazy" decoding="async" />
+            <div class="pilar-text">
+              <h3>Eiji Aonuma</h3>
+              <p>Principal productor y encargado creativo contemporáneo de la saga de Zelda.</p>
+              <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/03/1963</p>
+            </div>
           </a>
         </div>
       </section>
 
-      <section id="Compras">
-        <section class="sobre-nintendo scroll-reveal">
-          <div class="nintendo-texto">
-            <h1>Compra</h1>
-            <h2>Si deseas estos juegos...</h2>
-            <p>Ingresa aqui y disfruta de las ofertas que Nintendo ofrece!</p>
-          </div>
-          <div class="nintendo-imagen">
-            <a href="https://www.nintendo.com/es-co/?gad_source=1&gclid=EAIaIQobChMI-uj4ss3ciwMVe6BaBR03ZgT6EAAYASAAEgJyQvD_BwE">
-              <img src="img/coin.gif" alt="Nintendo Logo" />
-            </a>
-          </div>
-        </section>
+      <section id="Compras" class="sobre-nintendo shop scroll-reveal">
+        <div class="shop-text">
+          <h2 class="section-title">Dónde comprar</h2>
+          <p>¿Quieres jugarlos? En la tienda oficial de Nintendo encuentras estos juegos y sus ofertas.</p>
+          <a class="btn-retro" href="https://www.nintendo.com/es-co/">
+            Ir a la tienda de Nintendo
+            <svg class="icon-out" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9" /></svg>
+          </a>
+        </div>
+        <img class="shop-coin" src="img/coin.gif" alt="" width="287" height="287" loading="lazy" />
       </section>
-      
-      <section id="Contactos">
-        <section class="contact-section scroll-reveal">
-          <h2>Formulario de Contacto</h2>
-          <!-- Formspree recibe los mensajes y te los reenvía por correo. Reemplaza
-               TU_ID_DE_FORMSPREE por el ID de tu formulario (formspree.io → New form). -->
-          <form id="contact-form" action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="post">
-            <div class="form-group">
-              <label for="name">Nombre:</label>
-              <input type="text" id="name" name="name" placeholder="Tu nombre" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Correo:</label>
-              <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Mensaje:</label>
-              <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje" required></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Enviar</button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </section>
+
+      <section id="Contactos" class="contact-section scroll-reveal">
+        <h2 class="section-title">Contacto</h2>
+        <!-- Formspree recibe los mensajes y te los reenvía por correo. Reemplaza
+             TU_ID_DE_FORMSPREE por el ID de tu formulario (formspree.io → New form). -->
+        <form id="contact-form" action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="post">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" maxlength="80" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ejemplo@correo.com"
+              autocomplete="email"
+              maxlength="254"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+              title="Escribe un correo completo, por ejemplo nombre@correo.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje" maxlength="2000" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Enviar</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
     </main>
-    
+
     <footer>
       <div class="footer-container">
         <p>Desarrollador: David Gomez | Edad: 24</p>
       </div>
     </footer>
-    
+
     <script src="js/script.js"></script>
   </body>
 </html>
