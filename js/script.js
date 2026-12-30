@@ -2,23 +2,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // ====== FUNCIONALIDAD: MODO OSCURO CON PERSISTENCIA ======
+  // El tema inicial ya lo aplicó el script del <head> (guardado o del sistema).
   // aria-pressed le dice a los lectores de pantalla si el modo oscuro está activo.
+  const root = document.documentElement;
   const darkModeToggle = document.getElementById("dark-mode-toggle");
 
-  const applyDarkMode = (on) => {
-    document.body.classList.toggle("dark-mode", on);
-    if (darkModeToggle) darkModeToggle.setAttribute("aria-pressed", String(on));
-  };
-
-  applyDarkMode(localStorage.getItem("modo-oscuro") === "true");
-
   if (darkModeToggle) {
+    darkModeToggle.setAttribute("aria-pressed", String(root.classList.contains("dark-mode")));
     darkModeToggle.addEventListener("click", () => {
-      const on = !document.body.classList.contains("dark-mode");
-      applyDarkMode(on);
-      localStorage.setItem("modo-oscuro", String(on));
+      const on = root.classList.toggle("dark-mode");
+      darkModeToggle.setAttribute("aria-pressed", String(on));
+      try { localStorage.setItem("modo-oscuro", String(on)); } catch (error) {}
     });
   }
+
+
+  // ====== SECCIÓN ACTUAL EN EL MENÚ ======
+  // Marca con aria-current la última sección que ya cruzó el tercio superior de la
+  // pantalla ("Inicio" arriba del todo, la última sección al llegar al final).
+  // Tras un clic en el menú se respeta la elección mientras dura el desplazamiento.
+  const navLinks = Array.from(document.querySelectorAll('.navbar a[href^="#"]'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter((section) => section && section !== document.body);
+  let navLock = 0;
+
+  const markCurrent = (id) => {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("href") === `#${id}`) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const updateCurrent = () => {
+    if (Date.now() < navLock) return;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom && window.scrollY > 0) return markCurrent(sections[sections.length - 1].id);
+    const line = window.innerHeight * 0.35;
+    const passed = sections.filter((section) => section.getBoundingClientRect().top <= line);
+    markCurrent(passed.length && window.scrollY > 40 ? passed[passed.length - 1].id : "inicio");
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      markCurrent(link.getAttribute("href").slice(1));
+      navLock = Date.now() + 1000;
+    });
+  });
+
+  let navFrame = 0;
+  window.addEventListener("scroll", () => {
+    cancelAnimationFrame(navFrame);
+    navFrame = requestAnimationFrame(updateCurrent);
+  }, { passive: true });
+  updateCurrent();
 
 
   // ====== FUNCIONALIDAD: INTERACTIVIDAD DEL DASHBOARD ======
@@ -154,8 +191,43 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent = text;
     };
 
+    // Errores en español debajo de cada campo (con JavaScript se apagan los globos del navegador).
+    contactForm.noValidate = true;
+    const fields = Array.from(contactForm.querySelectorAll("input, textarea"));
+
+    const messageFor = (field) => {
+      const v = field.validity;
+      if (v.valid) return "";
+      if (v.valueMissing) {
+        return { name: "Escribe tu nombre.", email: "Escribe tu correo.", message: "Escribe tu mensaje." }[field.name];
+      }
+      if (field.name === "email") return "Revisa el correo: debe tener la forma nombre@correo.com.";
+      return "Revisa este campo.";
+    };
+
+    const showError = (field) => {
+      const text = messageFor(field);
+      document.getElementById(`${field.id}-error`).textContent = text;
+      if (text) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      return !text;
+    };
+
+    fields.forEach((field) => {
+      // Al corregir, el error desaparece en cuanto el campo es válido.
+      field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) showError(field);
+      });
+    });
+
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const invalid = fields.filter((field) => !showError(field));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
 
       if (contactForm.getAttribute("action").includes("TU_ID_DE_FORMSPREE")) {
         say("error", "El formulario todavía no está conectado, así que tu mensaje no se envió. Vuelve a intentarlo más adelante.");

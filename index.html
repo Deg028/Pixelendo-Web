@@ -3,9 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixelendo</title>
-    <!-- Marca que hay JavaScript antes de pintar: sin él, nada queda oculto esperando una animación. -->
-    <script>document.documentElement.classList.add("js");</script>
+    <title>Pixelendo · Juegos y creadores de Nintendo</title>
+    <meta
+      name="description"
+      content="Pixelendo es un sitio de fans sobre Nintendo: doce juegos icónicos de 1994 a 2023 y tres de las personas que los hicieron posibles."
+    />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <!-- Antes de pintar: marca que hay JavaScript (sin él, nada queda oculto esperando una
+         animación) y aplica el tema guardado o, si no hay, el del sistema, sin destello. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var saved = null;
+        try { saved = localStorage.getItem("modo-oscuro"); } catch (error) {}
+        var dark = saved === null ? window.matchMedia("(prefers-color-scheme: dark)").matches : saved === "true";
+        root.classList.toggle("dark-mode", dark);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600;700&display=swap"
@@ -16,8 +33,11 @@
   <!-- "Inicio" apunta al body (lo más alto de la página); el encabezado fijo no sirve
        como destino porque el navegador no se desplaza hacia él. -->
   <body id="inicio">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header>
-      <img src="img/logo.webp" alt="Pixelendo" class="logo" width="240" height="126" />
+      <a class="logo-link" href="#inicio">
+        <img src="img/logo.webp" alt="Pixelendo, ir al inicio" class="logo" width="240" height="126" />
+      </a>
 
       <nav class="navbar">
         <ul>
@@ -37,14 +57,28 @@
         title="Cambiar modo oscuro"
       >
         <img src="img/moon-mario.webp" alt="" class="moon-icon" width="250" height="250" />
-        <img src="img/Champi.webp" alt="" class="Champi-icon" width="256" height="256" />
+        <svg class="sun-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <g fill="#ffcc33">
+            <rect x="6" y="4" width="4" height="8" />
+            <rect x="4" y="6" width="8" height="4" />
+            <rect x="5" y="5" width="6" height="6" />
+            <rect x="7" y="0" width="2" height="3" />
+            <rect x="7" y="13" width="2" height="3" />
+            <rect x="0" y="7" width="3" height="2" />
+            <rect x="13" y="7" width="3" height="2" />
+            <rect x="2" y="2" width="2" height="2" />
+            <rect x="12" y="2" width="2" height="2" />
+            <rect x="2" y="12" width="2" height="2" />
+            <rect x="12" y="12" width="2" height="2" />
+          </g>
+        </svg>
       </button>
     </header>
 
-    <main>
+    <main id="contenido">
       <section class="sobre-nintendo hero">
         <div class="hero-main">
-          <h1>Bienvenido a Pixelendo</h1>
+          <h1>Te damos la bienvenida a Pixelendo</h1>
           <p class="hero-lead">Un recorrido por los juegos y las personas que hicieron grande a Nintendo.</p>
           <a class="btn-retro" href="#Galeria">Ver juegos</a>
         </div>
@@ -75,16 +109,17 @@
 
           <div class="console-screen">
             <h2 class="section-title">Juegos icónicos</h2>
-            <p class="section-intro">De 1994 a 2023, en el orden en que salieron por primera vez.</p>
+            <p class="section-intro">De 1994 a 2023, en el orden en que salieron por primera vez. Cada juego lleva a su artículo en Wikipedia.</p>
             <div class="card-container dashboard-slider">
 
               <a href="https://es.wikipedia.org/wiki/Donkey_Kong_Country" class="card">
                 <img src="img/monkey.webp" alt="" width="420" height="630" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Donkey Kong Country</h3>
-                  <p class="card-description">Clásico de plataformas donde recuperan sus plátanos robados.</p>
+                  <p class="card-description">Donkey y Diddy Kong recorren la isla para recuperar los plátanos que les robó King K. Rool.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 18/11/1994</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Super Nintendo</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -92,9 +127,10 @@
                 <img src="img/marin.webp" alt="" width="420" height="630" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>The Legend of Zelda: Link's Awakening DX</h3>
-                  <p class="card-description">Link explora la misteriosa isla Koholint para despertar al Pez Viento.</p>
+                  <p class="card-description">Link naufraga en la isla Koholint y debe despertar al Pez Viento. La versión DX añade color y una mazmorra nueva.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 12/12/1998</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Game Boy Color</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -102,9 +138,10 @@
                 <img src="img/MP.webp" alt="" width="420" height="586" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Mario Party</h3>
-                  <p class="card-description">El clásico juego de fiesta donde los jugadores compiten en tableros.</p>
+                  <p class="card-description">Hasta cuatro jugadores recorren tableros y se enfrentan en minijuegos para reunir más estrellas.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 18/12/1998</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Nintendo 64</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -112,9 +149,10 @@
                 <img src="img/pkmruby.jpg" alt="" width="190" height="281" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Pokémon Rubí</h3>
-                  <p class="card-description">Una aventura Pokémon clásica en la exótica región de Hoenn.</p>
+                  <p class="card-description">Llevó la saga a Game Boy Advance con la región de Hoenn, los combates dobles y 135 Pokémon nuevos.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 21/11/2002</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Game Boy Advance</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -122,9 +160,10 @@
                 <img src="img/DK.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Donkey Kong Country: Tropical Freeze</h3>
-                  <p class="card-description">Un increíble juego de plataformas con gráficos vibrantes y desafíos.</p>
+                  <p class="card-description">Unos vikingos del hielo congelan la isla de Donkey Kong; él, Diddy, Dixie y Cranky salen a recuperarla.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 13/02/2014</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Wii U, Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -132,9 +171,10 @@
                 <img src="img/MK8.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Mario Kart 8</h3>
-                  <p class="card-description">Un juego de carreras frenético multijugador competitivo.</p>
+                  <p class="card-description">Estrenó los tramos antigravedad: en algunas pistas se corre por paredes y techos.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 29/05/2014</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Wii U (Deluxe en Switch)</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -142,9 +182,10 @@
                 <img src="img/zelda.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>The Legend of Zelda: Breath of the Wild</h3>
-                  <p class="card-description">Un mundo abierto impresionante lleno de aventuras y misterios.</p>
+                  <p class="card-description">Link despierta tras cien años y explora Hyrule con total libertad: puede escalar casi cualquier superficie.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 3/03/2017</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch, Wii U</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -152,9 +193,10 @@
                 <img src="img/Mario.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Super Mario Odyssey</h3>
-                  <p class="card-description">Mario explora mundos abiertos con la ayuda de su gorra mágica, Cappy.</p>
+                  <p class="card-description">Mario lanza a Cappy, su gorra, para capturar enemigos y objetos y usar sus habilidades.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 27/10/2017</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -162,9 +204,10 @@
                 <img src="img/pooyo.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Kirby Star Allies</h3>
-                  <p class="card-description">Kirby recluta aliados y usa poderes en esta colorida aventura.</p>
+                  <p class="card-description">Kirby convierte enemigos en aliados lanzándoles corazones y combina sus poderes; admite hasta cuatro jugadores.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 16/03/2018</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -172,9 +215,10 @@
                 <img src="img/smash.webp" alt="" width="420" height="560" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Super Smash Bros. Ultimate</h3>
-                  <p class="card-description">El crossover definitivo de peleas con todos los personajes icónicos.</p>
+                  <p class="card-description">Reúne en un solo juego a todos los luchadores que han pasado por la saga.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 7/12/2018</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -182,9 +226,10 @@
                 <img src="img/legend.webp" alt="" width="288" height="384" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>Leyendas Pokémon: Arceus</h3>
-                  <p class="card-description">Un nuevo enfoque para la saga con exploración y captura en mundo abierto.</p>
+                  <p class="card-description">Viaja al pasado de Sinnoh, cuando se llamaba Hisui: exploras zonas abiertas y puedes capturar Pokémon sin combatir.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 28/01/2022</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -192,9 +237,10 @@
                 <img src="img/totk.webp" alt="" width="268" height="372" loading="lazy" decoding="async" />
                 <div class="card-info-panel">
                   <h3>The Legend of Zelda: Tears of the Kingdom</h3>
-                  <p class="card-description">La secuela donde Link explora los cielos y descubre nuevos poderes.</p>
+                  <p class="card-description">Link explora las islas del cielo y las profundidades de Hyrule, y construye vehículos con la habilidad Ultramano.</p>
                   <p class="card-meta"><strong class="meta-label">Lanzamiento:</strong> 12/05/2023</p>
                   <p class="card-meta"><strong class="meta-label">Consola:</strong> Switch</p>
+                  <span class="sr-only"> (artículo en Wikipedia)</span>
                 </div>
               </a>
 
@@ -213,10 +259,10 @@
 
           <div class="joycon right-joycon" aria-hidden="true">
             <div class="action-buttons">
-              <div class="a-btn">X</div>
-              <div class="a-btn">Y</div>
-              <div class="a-btn">A</div>
-              <div class="a-btn">B</div>
+              <div class="a-btn x">X</div>
+              <div class="a-btn y">Y</div>
+              <div class="a-btn a">A</div>
+              <div class="a-btn b">B</div>
             </div>
             <div class="console-small-btn home"></div>
           </div>
@@ -225,7 +271,7 @@
 
       <section id="Pilares">
         <h2 class="section-title">Creadores de Nintendo</h2>
-        <p class="section-intro">Tres personas detrás de los juegos que marcaron a la compañía.</p>
+        <p class="section-intro">Tres personas detrás de los juegos que marcaron a la compañía. Cada tarjeta lleva a su artículo en Wikipedia.</p>
         <div class="card-container-grid">
           <a href="https://es.wikipedia.org/wiki/Shigeru_Miyamoto" class="card-pilar scroll-reveal">
             <img src="img/M.webp" alt="" width="640" height="853" loading="lazy" decoding="async" />
@@ -233,6 +279,7 @@
               <h3>Shigeru Miyamoto</h3>
               <p>Considerado el "padre de los videojuegos modernos", creador de Mario y Zelda.</p>
               <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/11/1952</p>
+              <span class="sr-only"> (artículo en Wikipedia)</span>
             </div>
           </a>
 
@@ -243,6 +290,7 @@
               <p>Brillante programador y cuarto presidente emblemático de la compañía Nintendo.</p>
               <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 6/12/1959</p>
               <p class="pilar-meta"><strong class="meta-label">Fallecimiento:</strong> 11/07/2015</p>
+              <span class="sr-only"> (artículo en Wikipedia)</span>
             </div>
           </a>
 
@@ -252,6 +300,7 @@
               <h3>Eiji Aonuma</h3>
               <p>Principal productor y encargado creativo contemporáneo de la saga de Zelda.</p>
               <p class="pilar-meta"><strong class="meta-label">Nacimiento:</strong> 16/03/1963</p>
+              <span class="sr-only"> (artículo en Wikipedia)</span>
             </div>
           </a>
         </div>
@@ -271,12 +320,14 @@
 
       <section id="Contactos" class="contact-section scroll-reveal">
         <h2 class="section-title">Contacto</h2>
+        <p class="contact-intro">¿Falta tu juego favorito o viste un dato que no cuadra? Escríbeme.</p>
         <!-- Formspree recibe los mensajes y te los reenvía por correo. Reemplaza
              TU_ID_DE_FORMSPREE por el ID de tu formulario (formspree.io → New form). -->
         <form id="contact-form" action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="post">
           <div class="form-group">
             <label for="name">Nombre</label>
-            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" maxlength="80" required />
+            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" maxlength="80" required aria-describedby="name-error" />
+            <p class="field-error" id="name-error"></p>
           </div>
           <div class="form-group">
             <label for="email">Correo</label>
@@ -290,11 +341,14 @@
               pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
               title="Escribe un correo completo, por ejemplo nombre@correo.com"
               required
+              aria-describedby="email-error"
             />
+            <p class="field-error" id="email-error"></p>
           </div>
           <div class="form-group">
             <label for="message">Mensaje</label>
-            <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje" maxlength="2000" required></textarea>
+            <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje" maxlength="2000" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
           </div>
           <button type="submit" class="btn-submit">Enviar</button>
           <p class="form-status" role="status" aria-live="polite"></p>
@@ -304,7 +358,12 @@
 
     <footer>
       <div class="footer-container">
-        <p>Desarrollador: David Gomez | Edad: 24</p>
+        <p>
+          Hecho por David Gomez ·
+          <a href="https://github.com/Deg028">GitHub</a> ·
+          <a href="https://portafolio-deg.vercel.app">Portafolio</a>
+        </p>
+        <p class="footer-note">Sitio de fans sin afiliación con Nintendo. Los juegos, personajes e imágenes pertenecen a sus dueños.</p>
       </div>
     </footer>
 

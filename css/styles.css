@@ -34,12 +34,42 @@ img {
   height: auto;
 }
 
-strong,
-u,
-em {
+/* Evita que un párrafo termine con una sola palabra en su última línea. */
+p {
+  text-wrap: pretty;
+}
+
+/* Controles nativos y barras de desplazamiento en el tono del tema activo. */
+html { color-scheme: light; }
+html.dark-mode { color-scheme: dark; }
+
+/* Texto solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Saltar al contenido": aparece solo al llegar con el teclado. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font-weight: 600;
   text-decoration: none;
-  border: none;
-  font-style: normal;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid #f0f000;
 }
 
 /* ====== ETIQUETAS DESTACADAS EN META (Lanzamiento, Consola, etc.) ====== */
@@ -64,7 +94,13 @@ header {
 }
 
 header .logo {
+  display: block;
   width: 120px;
+}
+
+.logo-link:focus-visible {
+  outline: 3px solid #f0f000;
+  outline-offset: 3px;
 }
 
 /* ====== NAVBAR ====== */
@@ -88,15 +124,28 @@ header .logo {
   color: #f0f000;
 }
 
+/* La sección que se está viendo queda marcada en el menú (script.js pone aria-current). */
+.navbar a[aria-current="true"] {
+  color: #f0f000;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.navbar a:focus-visible {
+  outline: 3px solid #f0f000;
+  outline-offset: 3px;
+}
+
 /* ====== ESTILO RETRO BASE (Bordes Pixelados y Sombra Sólida 2D) ====== */
 .sobre-nintendo,
 .contact-section,
 .console-container,
 .card,
 .card-pilar {
-  border: 4px solid var(--ink) !important;
-  border-radius: 0px !important;
-  box-shadow: 6px 6px 0px #000 !important;
+  border: 4px solid var(--ink);
+  border-radius: 0px;
+  box-shadow: 6px 6px 0px #000;
 }
 
 /* ====== TÍTULOS DE SECCIÓN ====== */
@@ -306,7 +355,7 @@ header .logo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 0 !important;
+  border-radius: 0;
 }
 
 /* En reposo el panel asoma solo el título del juego (--peek lo mide script.js);
@@ -328,7 +377,7 @@ header .logo {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 10px 10px 0px #000 !important;
+  box-shadow: 10px 10px 0px #000;
 }
 
 .card:hover .card-info-panel,
@@ -440,14 +489,23 @@ button.d-btn:hover {
 .d-btn.right { width: 18px; height: 16px; right: 0; top: 17px; }
 .d-btn.down { width: 16px; height: 18px; left: 17px; bottom: 0; }
 
+/* Botones en rombo, como en el Joy-Con real: X arriba, Y izquierda, A derecha, B abajo. */
 .action-buttons {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, 20px);
+  grid-template-areas:
+    ".  x  ."
+    "y  .  a"
+    ".  b  .";
+  gap: 1px;
 }
+.a-btn.x { grid-area: x; }
+.a-btn.y { grid-area: y; }
+.a-btn.a { grid-area: a; }
+.a-btn.b { grid-area: b; }
 .a-btn {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background: var(--ink);
   border-radius: 50%;
   color: #fff;
@@ -496,7 +554,7 @@ button.d-btn:hover {
 
 .card-pilar:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px #000 !important;
+  box-shadow: 8px 8px 0px #000;
 }
 
 /* Misma proporción para las tres fotos: los nombres quedan alineados. */
@@ -573,7 +631,8 @@ button.d-btn:hover {
   padding: 40px;
 }
 
-.contact-section .section-title {
+.contact-intro {
+  line-height: 1.6;
   margin-bottom: 24px;
 }
 
@@ -650,6 +709,22 @@ button.d-btn:hover {
   border-color: var(--red);
 }
 
+/* Errores de cada campo, debajo de él y en español. */
+.field-error {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--red-text);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-group [aria-invalid="true"] {
+  border-color: var(--red);
+}
+
 /* ====== FOOTER ====== */
 footer {
   background-color: var(--red);
@@ -661,7 +736,24 @@ footer {
 
 footer p {
   font-size: 14px;
-  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* El relleno vertical en un enlace en línea agranda la zona táctil (44px) sin mover el texto. */
+footer a {
+  color: #fff;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  padding: 12px 4px;
+}
+
+footer a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.footer-note {
+  margin-top: 4px;
 }
 
 /* ====== ANIMACIONES DE ENTRADA ====== */
@@ -755,62 +847,68 @@ h1, h2, h3, p, label, .pilar-meta, .card-meta {
   outline-offset: 3px;
 }
 
-.dark-mode-btn img {
+.dark-mode-btn img,
+.dark-mode-btn svg {
   width: 24px;
   height: 24px;
   object-fit: contain;
   image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
+/* Luna en modo claro (pasa a oscuro); sol pixelado en modo oscuro (vuelve a claro). */
 .dark-mode-btn .moon-icon { display: inline-block; }
-.dark-mode-btn .Champi-icon { display: none; }
+.dark-mode-btn .sun-icon { display: none; }
 
-body.dark-mode .dark-mode-btn .moon-icon { display: none; }
-body.dark-mode .dark-mode-btn .Champi-icon { display: inline-block; }
+html.dark-mode .dark-mode-btn .moon-icon { display: none; }
+html.dark-mode .dark-mode-btn .sun-icon { display: inline-block; }
 
-body.dark-mode { background-color: #1a1a1a; color: #e0e0e0; }
+html.dark-mode body { background-color: #1a1a1a; color: #e0e0e0; }
 /* Rojo profundo en vez de negro: conserva el color Nintendo y deja ver el logo. */
-body.dark-mode header { background-color: #4a0006; border-bottom-color: #000; }
-body.dark-mode .navbar a { color: #e0e0e0; }
-body.dark-mode .navbar a:hover { color: #ffeb3b; }
+html.dark-mode header { background-color: #4a0006; border-bottom-color: #000; }
+html.dark-mode .navbar a { color: #e0e0e0; }
+html.dark-mode .navbar a:hover { color: #ffeb3b; }
 
-body.dark-mode .section-title { color: #ff6b6b; }
-body.dark-mode .section-intro { color: #cfcfcf; }
-body.dark-mode .btn-retro { border-color: #111; }
+html.dark-mode .section-title { color: #ff6b6b; }
+html.dark-mode .section-intro { color: #cfcfcf; }
+html.dark-mode .btn-retro { border-color: #111; }
 
-body.dark-mode .sobre-nintendo { background-color: #2a2a2a; color: #e0e0e0; border-color: #444 !important; }
-body.dark-mode .hero h1 { color: #ff6b6b; }
-body.dark-mode .hero-about h2 { color: #ffffff; }
+html.dark-mode .sobre-nintendo { background-color: #2a2a2a; color: #e0e0e0; border-color: #444; }
+html.dark-mode .hero h1 { color: #ff6b6b; }
+html.dark-mode .hero-about h2 { color: #ffffff; }
 
-body.dark-mode .console-screen { background-color: #2e2e2e; border-color: #444 !important; }
-body.dark-mode .slider-count { color: #ffffff; }
-body.dark-mode .slider-btn { border-color: #000; }
+html.dark-mode .console-screen { background-color: #2e2e2e; border-color: #444; }
+html.dark-mode .slider-count { color: #ffffff; }
+html.dark-mode .slider-btn { border-color: #000; }
 
-body.dark-mode .card-info-panel { background: rgba(44, 44, 44, 0.98); border-top: 4px solid #fff; }
-body.dark-mode .card h3 { color: #ff6b6b; }
-body.dark-mode .card-description { color: #ffffff; }
-body.dark-mode .card-meta { background-color: #222; color: #ffeb3b; border-top: 1px dashed #555; }
-body.dark-mode .card:focus-visible,
-body.dark-mode .card-pilar:focus-visible,
-body.dark-mode .slider-btn:focus-visible { outline-color: #ff6b6b; }
+html.dark-mode .card-info-panel { background: rgba(44, 44, 44, 0.98); border-top: 4px solid #fff; }
+html.dark-mode .card h3 { color: #ff6b6b; }
+html.dark-mode .card-description { color: #ffffff; }
+html.dark-mode .card-meta { background-color: #222; color: #ffeb3b; border-top: 1px dashed #555; }
+html.dark-mode .card:focus-visible,
+html.dark-mode .card-pilar:focus-visible,
+html.dark-mode .slider-btn:focus-visible { outline-color: #ff6b6b; }
 
-body.dark-mode .card-pilar { background: #333; border-color: #444 !important; }
-body.dark-mode .card-pilar h3 { color: #ff6b6b; }
-body.dark-mode .card-pilar p { color: #ffffff; }
-body.dark-mode .card-pilar .pilar-meta { color: #ffeb3b; border-color: #666; }
+html.dark-mode .card-pilar { background: #333; border-color: #444; }
+html.dark-mode .card-pilar h3 { color: #ff6b6b; }
+html.dark-mode .card-pilar p { color: #ffffff; }
+html.dark-mode .card-pilar .pilar-meta { color: #ffeb3b; border-color: #666; }
 
-body.dark-mode .contact-section { background: #2a2a2a; border-color: #444 !important; }
-body.dark-mode .form-group label { color: #ffffff; }
-body.dark-mode .form-group input,
-body.dark-mode .form-group textarea { background-color: #3a3a3a; color: #ffffff; border-color: #555; }
-body.dark-mode .form-group input:focus-visible,
-body.dark-mode .form-group textarea:focus-visible { background-color: #3a3a3a; outline-color: #ff6b6b; }
-body.dark-mode ::placeholder { color: #b5b5b5; }
-body.dark-mode .btn-submit { border-color: #444; }
-body.dark-mode .btn-retro:focus-visible,
-body.dark-mode .btn-submit:focus-visible { outline-color: #ffffff; }
-body.dark-mode .form-status { background: #3a3a3a; color: #fff; border-color: #555; }
-body.dark-mode .form-status[data-state="ok"] { border-color: #66bb6a; }
-body.dark-mode .form-status[data-state="error"] { border-color: #ff6b6b; }
+html.dark-mode .contact-section { background: #2a2a2a; border-color: #444; }
+html.dark-mode .form-group label { color: #ffffff; }
+html.dark-mode .form-group input,
+html.dark-mode .form-group textarea { background-color: #3a3a3a; color: #ffffff; border-color: #555; }
+html.dark-mode .form-group input:focus-visible,
+html.dark-mode .form-group textarea:focus-visible { background-color: #3a3a3a; outline-color: #ff6b6b; }
+html.dark-mode ::placeholder { color: #b5b5b5; }
+html.dark-mode .btn-submit { border-color: #444; }
+html.dark-mode .btn-retro:focus-visible,
+html.dark-mode .btn-submit:focus-visible { outline-color: #ffffff; }
+html.dark-mode .form-status { background: #3a3a3a; color: #fff; border-color: #555; }
+html.dark-mode .form-status[data-state="ok"] { border-color: #66bb6a; }
+html.dark-mode .form-status[data-state="error"] { border-color: #ff6b6b; }
+html.dark-mode .field-error { color: #ff6b6b; }
+html.dark-mode .form-group [aria-invalid="true"] { border-color: #ff6b6b; }
+html.dark-mode .navbar a[aria-current="true"] { color: #ffeb3b; }
 
-body.dark-mode footer { background-color: #4a0006; border-top-color: #000; }
+html.dark-mode footer { background-color: #4a0006; border-top-color: #000; }
